@@ -120,6 +120,7 @@ nav a.active {
 }
 
 button {
+  font: inherit;
   padding: 16px 32px;
   background-color: #005801;
   color: #fff;
