@@ -13,10 +13,11 @@ const navLinks = {
 };
 
 //mapping of view IDs to their corresponding titles for the document title
-const titles = { 
+const titles = {
     home: 'Home',
-    faq: 'FAQ', 
-    contact: 'Contact' };
+    faq: 'FAQ',
+    contact: 'Contact'
+};
 
 const $eventModal = document.getElementById('event-modal');
 const $eventModalTitle = document.getElementById('event-modal-title');
@@ -243,4 +244,46 @@ contactForm.addEventListener('submit', (event) => {
     setTimeout(() => {
         formStatus.textContent = `Thanks, ${name}. Your message about "${topic}" was sent.${copyNote}`;
     }, 100);
+});
+
+//event filter for the Explore our Events buttons
+const filterButtons = document.querySelectorAll('.filter-button');
+const eventCards = document.querySelectorAll('.event');
+const filterStatus = document.getElementById('filter-status');
+const filterLabels = {
+    social: 'social events',
+    educational: 'educational events',
+    networking: 'networking events',
+    workshops: 'workshops',
+    community: 'community events'
+};
+
+filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        let shown = 0;
+
+        //show only the cards that match the chosen category
+        eventCards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.categories.split(' ').includes(filter);
+            card.hidden = !matches;
+            if (matches) shown++;
+        });
+
+        //hide a whole section (and its heading) when none of its events match
+        document.querySelectorAll('#home section').forEach((section) => {
+            const cards = section.querySelectorAll('.event');
+            if (cards.length > 0) {
+                section.hidden = [...cards].every((card) => card.hidden);
+            }
+        });
+
+        //mark which button is selected
+        filterButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+
+        //announce the result without moving focus
+        filterStatus.textContent = filter === 'all'
+            ? `Showing all ${shown} events.`
+            : `Showing ${shown} ${filterLabels[filter]}.`;
+    });
 });

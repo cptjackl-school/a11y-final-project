@@ -22,11 +22,25 @@
 
                 <p>Welcome to our accessible events finder website</p>
 
+                <section aria-labelledby="explore-events">
+                    <h2 id="explore-events">Explore our Events</h2>
+                    <p id="filter-instructions">Choose a category to show only those events.</p>
+                    <div class="button-container" role="group" aria-labelledby="explore-events" aria-describedby="filter-instructions">
+                        <button type="button" class="filter-button" data-filter="social" aria-pressed="false">Social events</button>
+                        <button type="button" class="filter-button" data-filter="educational" aria-pressed="false">Educational events</button>
+                        <button type="button" class="filter-button" data-filter="networking" aria-pressed="false">Networking events</button>
+                        <button type="button" class="filter-button" data-filter="workshops" aria-pressed="false">Workshops</button>
+                        <button type="button" class="filter-button" data-filter="community" aria-pressed="false">Community events</button>
+                        <button type="button" class="filter-button" data-filter="all" aria-pressed="true">View All Events</button>
+                    </div>
+                    <p id="filter-status" class="filter-status" role="status"></p>
+                </section>
+
                 <section aria-labelledby="upcoming-events">
                     <h2 id="upcoming-events">Upcoming Events</h2>
                     <p>Check out the list of upcoming accessible events in your area.</p>
                     <div class="event-row">
-                    <article class="event">
+                    <article class="event" data-categories="community educational">
                         <img src="assets/event-1.png" alt="community garden">
                         <h3>Community Garden Kickoff</h3>
                         <p class="event-description">Help plant, tend, and harvest herbs and vegetables while meeting neighbours and learning accessible gardening techniques.</p>
@@ -36,7 +50,7 @@
                                                                                         'community garden',
                                                                                         'Help plant, tend, and harvest herbs and vegetables while meeting neighbours and learning accessible gardening techniques. \n All gardners are welcome regardless of experience or ability. \n Location: Community Garden, 123 Green St. \n Times: Every Sunday, 10 AM-1 PM')">Learn More about Community Garden Kickoff</button>
                     </article>
-                    <article class="event">
+                    <article class="event" data-categories="social community">
                         <img src="assets/event-2.png" alt="people sitting around public table with food">
                         <h3>Neighbourhood Potluck Picnic</h3>
                         <p class="event-description">Share a favourite dish and spend an easy afternoon getting to know people in the neighbourhood.</p>
@@ -45,7 +59,7 @@
                                                                                         'assets/event-2.png', 
                                                                                         'Share a favourite dish and spend an easy afternoon getting to know people in the neighbourhood. \n Join us for a fun and inclusive community gathering. \n Location: Central Park, 987 Park Ave. \n Times: Every Saturday, 12-3 PM')">Learn More about Neighbourhood Potluck Picnic</button>
                     </article>
-                    <article class="event">
+                    <article class="event" data-categories="workshops educational">
                         <img src="assets/event-3.png" alt="art supplies on table">
                         <h3>Adaptive Arts Workshop</h3>
                         <p class="event-description">Create a personal art project using adaptive tools and guided instruction in a supportive, accessible studio.</p>
@@ -62,7 +76,7 @@
                     <h2 id="recurring-events">Recurring Events</h2>
                     <p>Discover accessible events that happen regularly in your area.</p>
                     <div class="event-row">
-                    <article class="event">
+                    <article class="event" data-categories="social networking">
                         <img src="assets/event-4.png" alt="coffee shop logo">
                         <h3>Weekly Coffee and Conversation</h3>
                         <p class="event-description">Drop in for coffee, tea, and relaxed conversation with neighbours in a quiet and step-free community space.</p>
@@ -72,7 +86,7 @@
                                                                                         'coffee shop logo',
                                                                                         'Drop in for coffee, tea, and relaxed conversation with neighbours in a quiet and step-free community space. \n Location: Community Center, 123 Main St. \n Times: Every Thursday, 10 AM-12 PM')">Learn More about Weekly Coffee and Conversation</button>
                     </article>
-                    <article class="event">
+                    <article class="event" data-categories="social">
                         <img src="assets/event-5.png" alt="board game on table">
                         <h3>Accessible Game Night</h3>
                         <p class="event-description">Try board games and cooperative activities designed for a variety of abilities, ages, and experience levels.</p>
@@ -82,7 +96,7 @@
                                                                                         'board game on table',
                                                                                         'Try board games and cooperative activities designed for a variety of abilities, ages, and experience levels. \n Location: Social Hall, 789 Community Rd. \n Times: Every Friday, 6-9 PM')">Learn More about Accessible Game Night</button>
                     </article>
-                    <article class="event">
+                    <article class="event" data-categories="workshops">
                         <img src="assets/event-6.png" alt="craft supplies on table">
                         <h3>Craft and Create Circle</h3>
                         <p class="event-description">Bring a craft project or borrow supplies to share ideas, learn new techniques, and create alongside friendly makers.</p>
@@ -98,7 +112,7 @@
                     <h2 id="social-events">Social Events</h2>
                     <p>Join accessible social events and meet new people in your community.</p>
                     <div class="event-row">
-                    <article class="event">
+                    <article class="event" data-categories="social community">
                         <img src="assets/event-7.png" alt="drawing of people telling stories">
                         <h3>Stories Around the Table</h3>
                         <p class="event-description">Listen to short local stories or share one of your own in a welcoming, all-abilities storytelling circle.</p>
@@ -108,7 +122,7 @@
                                                                                         'drawing of people telling stories',
                                                                                         'Listen to short local stories or share one of your own in a welcoming, all-abilities storytelling circle. \n Location: Community Center, 789 Story Ln. \n Times: Every Thursday, 6-8 PM')">Learn More about Stories Around the Table</button>
                     </article>
-                    <article class="event">
+                    <article class="event" data-categories="social">
                         <img src="assets/event-8.png" alt="people socializing outdoors at sunset">
                         <h3>Sunset Neighbourhood Social</h3>
                         <p class="event-description">Meet local residents over refreshments while enjoying outdoor seating and an accessible arrangement.</p>
@@ -117,7 +131,7 @@
                                                                                         'assets/event-8.png', 
                                                                                         'Meet local residents over refreshments while enjoying outdoor seating and an accessible arrangement. \n Location: Sunset Park, 321 Sunset Blvd. \n Times: Every Friday, 5-7 PM')">Learn More about Sunset Neighbourhood Social</button>
                     </article>
-                    <article class="event">
+                    <article class="event" data-categories="networking community">
                         <img src="assets/event-9.png" alt="accessible sign on grass">
                         <h3>Community Mixer</h3>
                         <p class="event-description">Meet community groups, discover local services, and make new contacts through guided introductions and activities.</p>
@@ -129,17 +143,7 @@
                     </article>
                     </div>
                 </section>
-                <section aria-labelledby="explore-events">
-                    <h2 id="explore-events">Explore our Events</h2>
-                    <div class="button-container">
-                        <button>Social events</button>
-                        <button>Educational events</button>
-                        <button>Networking events</button>
-                        <button>Workshops</button>
-                        <button>Community events</button>
-                        <button>View All Events</button>
-                    </div>
-                </section>
+               
             </div>
             
             <div id="faq">
