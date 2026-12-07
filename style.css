@@ -308,6 +308,50 @@ footer {
   cursor: pointer;
 }
 
+#contact-copy {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid #333;
+  border-radius: 12px;
+  background: #666;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#contact-copy::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+}
+
+#contact-copy:checked {
+  background: #005801;
+}
+
+#contact-copy:checked::before {
+  transform: translateX(20px);
+}
+
+@media (forced-colors: active) {
+  #contact-copy {
+    appearance: auto;
+    width: 24px;
+    height: 24px;
+  }
+
+  #contact-copy::before {
+    content: none;
+  }
+}
+
 @media (max-width: 768px) {
   .main-content {
     flex-direction: column;
